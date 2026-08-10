@@ -1,4 +1,4 @@
-import { collection, addDoc, getDocs, query, orderBy, serverTimestamp, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, orderBy, serverTimestamp, deleteDoc, doc, updateDoc, getDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { Business, SponsorshipStatus } from '../types';
 
@@ -13,6 +13,30 @@ export async function addBusiness(business: Business) {
     return docRef.id;
   } catch (error) {
     console.error("Error adding document: ", error);
+    throw error;
+  }
+}
+
+export async function getBusiness(id: string): Promise<Business | null> {
+  try {
+    const docRef = doc(db, BUSINESSES_COLLECTION, id);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return { id: docSnap.id, ...docSnap.data() } as Business;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error getting document: ", error);
+    throw error;
+  }
+}
+
+export async function updateBusiness(id: string, businessData: Partial<Business>) {
+  try {
+    const { id: _, ...data } = businessData;
+    await updateDoc(doc(db, BUSINESSES_COLLECTION, id), data);
+  } catch (error) {
+    console.error("Error updating document: ", error);
     throw error;
   }
 }

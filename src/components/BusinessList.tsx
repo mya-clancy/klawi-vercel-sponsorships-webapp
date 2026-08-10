@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { getBusinesses, deleteBusiness, updateBusinessStatus } from '../lib/db';
 import { Business, SponsorshipStatus } from '../types';
-import { Search, MapPin, Phone, Mail, Facebook, ExternalLink, Loader2, Trash2 } from 'lucide-react';
+import { Search, MapPin, Phone, Mail, Facebook, ExternalLink, Loader2, Trash2, Edit2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const statusOptions: SponsorshipStatus[] = ['Prospecting', 'In progress', 'Confirmed', 'Declined'];
 
@@ -189,6 +190,12 @@ export default function BusinessList() {
                             <Facebook className="w-4 h-4" />
                           </a>
                         )}
+                        <Link
+                          to={`/edit/${business.id}`}
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </Link>
                         <button
                           onClick={() => handleDelete(business.id)}
                           className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-red-100 hover:text-red-600 transition-colors"
