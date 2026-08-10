@@ -11,6 +11,8 @@ import * as XLSX from 'xlsx';
 function Sidebar({ color, setColor, isOpen, setIsOpen }: { color: string, setColor: (c: string) => void, isOpen: boolean, setIsOpen: (o: boolean) => void }) {
   const location = useLocation();
   const [isExporting, setIsExporting] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [exportFilter, setExportFilter] = useState<string>('All');
   
   const navItems = [
     { path: '/', icon: <LayoutDashboard size={20} />, label: 'Overview' },
@@ -22,7 +24,11 @@ function Sidebar({ color, setColor, isOpen, setIsOpen }: { color: string, setCol
     setIsExporting(true);
     try {
       const data = await getBusinesses();
-      const worksheet = XLSX.utils.json_to_sheet(data.map(b => ({
+      const filteredData = exportFilter === 'All' 
+        ? data 
+        : data.filter(b => b.status === exportFilter);
+
+      const worksheet = XLSX.utils.json_to_sheet(filteredData.map(b => ({
         'Business Name': b.businessName,
         'Contact Person': b.contactPerson,
         'Business Email': b.businessEmail,
@@ -35,7 +41,8 @@ function Sidebar({ color, setColor, isOpen, setIsOpen }: { color: string, setCol
       })));
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Sponsorships");
-      XLSX.writeFile(workbook, "JMAP_Sponsorships.xlsx");
+      XLSX.writeFile(workbook, `JMAP_Sponsorships_${exportFilter.replace(' ', '_')}.xlsx`);
+      setShowExportModal(false);
     } catch (error) {
       console.error("Export failed", error);
       alert("Failed to export data");
@@ -52,6 +59,61 @@ function Sidebar({ color, setColor, isOpen, setIsOpen }: { color: string, setCol
           className="fixed inset-0 bg-slate-900/50 z-20 md:hidden"
           onClick={() => setIsOpen(false)}
         />
+      )}
+
+      {/* Export Modal */}
+      {showExportModal && (
+        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 overflow-hidden">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-bold text-slate-900">Export Options</h3>
+              <button onClick={() => setShowExportModal(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Filter by Status</label>
+                <select
+                  value={exportFilter}
+                  onChange={(e) => setExportFilter(e.target.value)}
+                  className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                >
+                  <option value="All">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Prospecting">Prospecting</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Declined">Declined</option>
+                </select>
+              </div>
+
+              <div className="flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                <button
+                  onClick={() => setShowExportModal(false)}
+                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleExport}
+                  disabled={isExporting}
+                  className="flex items-center space-x-2 px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors disabled:opacity-50"
+                  style={{ backgroundColor: color }}
+                >
+                  {isExporting ? (
+                    <span>Exporting...</span>
+                  ) : (
+                    <>
+                      <Download size={16} />
+                      <span>Download Excel</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Sidebar */}
@@ -88,7 +150,7 @@ function Sidebar({ color, setColor, isOpen, setIsOpen }: { color: string, setCol
           
           <div className="pt-4 mt-4 border-t border-slate-100">
             <button
-              onClick={handleExport}
+              onClick={() => setShowExportModal(true)}
               disabled={isExporting}
               className="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors disabled:opacity-50"
             >
