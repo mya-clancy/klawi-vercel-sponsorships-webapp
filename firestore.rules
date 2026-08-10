@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read and write for the businesses collection
+    match /businesses/{document} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

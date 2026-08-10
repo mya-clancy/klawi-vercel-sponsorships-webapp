@@ -1,0 +1,31 @@
+{
+  "projectInfo": {
+    "name": "JMAP Sponsorship Tracker",
+    "description": "Tracking sponsorships for Junior Marketing Association Philippines"
+  },
+  "firestore": {
+    "collections": [
+      {
+        "name": "businesses",
+        "documentId": "auto-generated",
+        "description": "Stores information about businesses and their contact details for sponsorships.",
+        "fields": [
+          { "name": "businessName", "type": "string", "description": "Name of the business" },
+          { "name": "contactPerson", "type": "string", "description": "Name of the contact person" },
+          { "name": "businessEmail", "type": "string", "description": "Business email address" },
+          { "name": "personalEmail", "type": "string", "description": "Personal email of contact person" },
+          { "name": "businessPhone", "type": "string", "description": "Business contact number" },
+          { "name": "personalPhone", "type": "string", "description": "Personal contact number" },
+          { "name": "facebookLink", "type": "string", "description": "Facebook link of their business profile" },
+          { "name": "classification", "type": "string", "description": "Classification of the business (e.g., Food, Drinks, Trinkets)" },
+          { "name": "createdAt", "type": "timestamp", "description": "When the record was created" }
+        ],
+        "rules": {
+          "read": "true",
+          "write": "true",
+          "delete": "true"
+        }
+      }
+    ]
+  }
+}

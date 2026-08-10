@@ -1,0 +1,6 @@
+{
+  "name": "Vercel Web App Studio",
+  "description": "A modern, Vercel-ready web application with interactive widgets, deployment auditor, and export configuration tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
