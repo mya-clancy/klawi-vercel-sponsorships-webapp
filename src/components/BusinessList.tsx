@@ -2,23 +2,27 @@ import React, { useEffect, useState } from 'react';
 import { getBusinesses, deleteBusiness, updateBusinessStatus } from '../lib/db';
 import { Business, SponsorshipStatus } from '../types';
 import { Search, MapPin, Phone, Mail, Facebook, ExternalLink, Loader2, Trash2, Edit2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 const statusOptions: SponsorshipStatus[] = ['Prospecting', 'In progress', 'Confirmed', 'Declined'];
 
 export default function BusinessList() {
+  const { eventId } = useParams<{ eventId: string }>();
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'status'>('default');
 
   useEffect(() => {
-    loadBusinesses();
-  }, []);
+    if (eventId) {
+      loadBusinesses();
+    }
+  }, [eventId]);
 
   async function loadBusinesses() {
     try {
-      const data = await getBusinesses();
+      setLoading(true);
+      const data = await getBusinesses(eventId);
       setBusinesses(data);
     } catch (error) {
       console.error(error);
@@ -191,7 +195,7 @@ export default function BusinessList() {
                           </a>
                         )}
                         <Link
-                          to={`/edit/${business.id}`}
+                          to={`/events/${eventId}/edit/${business.id}`}
                           className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors"
                         >
                           <Edit2 className="w-4 h-4" />

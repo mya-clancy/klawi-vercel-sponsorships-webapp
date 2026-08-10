@@ -7,7 +7,7 @@ import { SponsorshipStatus } from '../types';
 const statusOptions: SponsorshipStatus[] = ['Prospecting', 'In progress', 'Confirmed', 'Declined'];
 
 export default function EditBusinessForm() {
-  const { id } = useParams<{ id: string }>();
+  const { eventId, id } = useParams<{ eventId: string, id: string }>();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -86,10 +86,10 @@ export default function EditBusinessForm() {
     setIsSubmitting(true);
     
     try {
-      await updateBusiness(id, formData);
+      await updateBusiness(id, { ...formData, eventId });
       setSuccess(true);
       setTimeout(() => {
-        navigate('/businesses');
+        navigate(`/events/${eventId}/businesses`);
       }, 1500);
     } catch (error) {
       setError("Failed to update business. Please try again.");

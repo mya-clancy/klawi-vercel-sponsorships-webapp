@@ -2,16 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { getBusinesses } from '../lib/db';
 import { Business } from '../types';
 import { Building2, Users, PieChart, Activity, Loader2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 export default function DashboardOverview() {
+  const { eventId } = useParams<{ eventId: string }>();
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadBusinesses() {
+      if (!eventId) return;
       try {
-        const data = await getBusinesses();
+        setLoading(true);
+        const data = await getBusinesses(eventId);
         setBusinesses(data);
       } catch (error) {
         console.error(error);
@@ -20,9 +23,10 @@ export default function DashboardOverview() {
       }
     }
     loadBusinesses();
-  }, []);
+  }, [eventId]);
 
   const totalBusinesses = businesses.length;
+
   
   // Calculate classification distribution
   const classificationsCount = businesses.reduce((acc, curr) => {
@@ -95,7 +99,7 @@ export default function DashboardOverview() {
               <Activity className="w-5 h-5 mr-2 text-slate-400" />
               Recently Added
             </h3>
-            <Link to="/businesses" className="text-sm font-medium hover:opacity-80" style={{ color: 'var(--color-primary)' }}>
+            <Link to={`/events/${eventId}/businesses`} className="text-sm font-medium hover:opacity-80" style={{ color: 'var(--color-primary)' }}>
               View All
             </Link>
           </div>
@@ -104,7 +108,7 @@ export default function DashboardOverview() {
               <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 space-y-3">
                 <Building2 className="w-8 h-8 text-slate-300" />
                 <p>No sponsorships added yet.</p>
-                <Link to="/add" className="text-sm font-medium hover:underline" style={{ color: 'var(--color-primary)' }}>
+                <Link to={`/events/${eventId}/add`} className="text-sm font-medium hover:underline" style={{ color: 'var(--color-primary)' }}>
                   Add your first sponsorship
                 </Link>
               </div>

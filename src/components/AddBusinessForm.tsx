@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { addBusiness } from '../lib/db';
 import { Building2, User, Mail, Phone, Facebook, Tags, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { SponsorshipStatus } from '../types';
@@ -7,6 +7,7 @@ import { SponsorshipStatus } from '../types';
 const statusOptions: SponsorshipStatus[] = ['Prospecting', 'In progress', 'Confirmed', 'Declined'];
 
 export default function AddBusinessForm() {
+  const { eventId } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -40,6 +41,7 @@ export default function AddBusinessForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!eventId) return;
     
     if (formData.businessEmail && !validateEmail(formData.businessEmail)) {
       setError("Please enter a valid business email address.");
@@ -54,10 +56,10 @@ export default function AddBusinessForm() {
     setIsSubmitting(true);
     
     try {
-      await addBusiness(formData);
+      await addBusiness({ ...formData, eventId });
       setSuccess(true);
       setTimeout(() => {
-        navigate('/businesses');
+        navigate(`/events/${eventId}/businesses`);
       }, 1500);
     } catch (error) {
       setError("Failed to add business. Please try again.");
