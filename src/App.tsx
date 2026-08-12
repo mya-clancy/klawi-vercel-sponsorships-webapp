@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LayoutDashboard, List, PlusCircle, Download, Sun, Moon, Menu, X, Calendar, ChevronDown, ChevronRight, Plus, Loader2, Trash2 } from 'lucide-react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import DashboardOverview from './components/DashboardOverview';
 import BusinessList from './components/BusinessList';
 import AddBusinessForm from './components/AddBusinessForm';
@@ -460,6 +461,7 @@ export default function App() {
           </div>
         </main>
       </div>
+      <SpeedInsights />
     </Router>
   );
 }
