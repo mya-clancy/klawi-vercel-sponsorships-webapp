@@ -423,14 +423,19 @@ function HomeRedirect() {
 }
 
 export default function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedMode = localStorage.getItem('theme-mode');
+    return savedMode === 'dark';
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
+      localStorage.setItem('theme-mode', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme-mode', 'light');
     }
   }, [isDarkMode]);
 
