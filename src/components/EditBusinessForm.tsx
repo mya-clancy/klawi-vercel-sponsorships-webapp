@@ -100,19 +100,19 @@ export default function EditBusinessForm() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-8 h-8 animate-spin" style={{ color: 'var(--color-primary)' }} />
+        <Loader2 className="w-8 h-8 animate-spin text-yellow-600 dark:text-yellow-500" />
       </div>
     );
   }
 
   if (success) {
     return (
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 flex flex-col items-center justify-center text-center">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-12 flex flex-col items-center justify-center text-center">
         <div className="h-16 w-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
           <CheckCircle2 className="w-8 h-8 text-emerald-600" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-2">Sponsorship Updated!</h2>
-        <p className="text-slate-500">Redirecting to business list...</p>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Sponsorship Updated!</h2>
+        <p className="text-slate-500 dark:text-slate-400">Redirecting to business list...</p>
       </div>
     );
   }
@@ -120,11 +120,11 @@ export default function EditBusinessForm() {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900" style={{ color: 'var(--color-primary)' }}>Edit Sponsorship</h1>
-        <p className="text-slate-500 mt-1">Update the details of the business you are tracking for JMAP.</p>
+        <h1 className="text-2xl font-bold text-yellow-600 dark:text-yellow-500">Edit Sponsorship</h1>
+        <p className="text-slate-500 dark:text-slate-400 mt-1">Update the details of the business you are tracking for JMAP.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
         {error && (
           <div className="bg-red-50 text-red-600 p-4 flex items-center">
             <AlertCircle className="w-5 h-5 mr-2" />
@@ -135,13 +135,13 @@ export default function EditBusinessForm() {
           
           {/* Business Details Section */}
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 flex items-center mb-4">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center mb-4">
               <Building2 className="w-5 h-5 mr-2 text-slate-400" />
               Business Information
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">
                   Business Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -150,12 +150,12 @@ export default function EditBusinessForm() {
                   name="businessName"
                   value={formData.businessName}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                   placeholder="e.g. Acme Corp"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">Classification</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">Classification</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Tags className="h-4 w-4 text-slate-400" />
@@ -165,19 +165,19 @@ export default function EditBusinessForm() {
                     name="classification"
                     value={formData.classification}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="e.g. Food, Tech..."
                   />
                 </div>
               </div>
               
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">Status</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">Status</label>
                 <select
                   name="status"
                   value={formData.status}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                 >
                   {statusOptions.map(status => (
                     <option key={status} value={status}>{status}</option>
@@ -186,7 +186,7 @@ export default function EditBusinessForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">Facebook Profile Link</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">Facebook Profile Link</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Facebook className="h-4 w-4 text-slate-400" />
@@ -196,7 +196,7 @@ export default function EditBusinessForm() {
                     name="facebookLink"
                     value={formData.facebookLink}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="https://facebook.com/acmecorp"
                   />
                 </div>
@@ -208,13 +208,13 @@ export default function EditBusinessForm() {
 
           {/* Contact Person Section */}
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 flex items-center mb-4">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center mb-4">
               <User className="w-5 h-5 mr-2 text-slate-400" />
               Contact Person
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-1.5 md:col-span-2">
-                <label className="text-sm font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">
                   Full Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -223,13 +223,13 @@ export default function EditBusinessForm() {
                   name="contactPerson"
                   value={formData.contactPerson}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                   placeholder="Jane Doe"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">
                   Business Email <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -242,14 +242,14 @@ export default function EditBusinessForm() {
                     name="businessEmail"
                     value={formData.businessEmail}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="jane@acmecorp.com"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">Personal Email</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">Personal Email</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Mail className="h-4 w-4 text-slate-400" />
@@ -259,14 +259,14 @@ export default function EditBusinessForm() {
                     name="personalEmail"
                     value={formData.personalEmail}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="jane.doe@gmail.com"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">
                   Business Phone <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -279,14 +279,14 @@ export default function EditBusinessForm() {
                     name="businessPhone"
                     value={formData.businessPhone}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="+63 912 345 6789"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-slate-700 block">Personal Phone</label>
+                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 block">Personal Phone</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Phone className="h-4 w-4 text-slate-400" />
@@ -296,7 +296,7 @@ export default function EditBusinessForm() {
                     name="personalPhone"
                     value={formData.personalPhone}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
+                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     placeholder="+63 998 765 4321"
                   />
                 </div>
@@ -306,12 +306,11 @@ export default function EditBusinessForm() {
           </div>
         </div>
         
-        <div className="px-8 py-5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+        <div className="px-8 py-5 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-medium text-white transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-            style={{ backgroundColor: 'var(--color-primary)' }}
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-medium text-white transition-all disabled:opacity-70 disabled:cursor-not-allowed bg-yellow-500 hover:bg-yellow-600 dark:bg-yellow-600 dark:hover:bg-yellow-700"
           >
             {isSubmitting ? (
               <>

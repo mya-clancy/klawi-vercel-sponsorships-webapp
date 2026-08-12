@@ -85,7 +85,7 @@ export default function BusinessList() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-8 h-8 animate-spin" style={{ color: 'var(--color-primary)' }} />
+        <Loader2 className="w-8 h-8 animate-spin text-yellow-600 dark:text-yellow-500" />
       </div>
     );
   }
@@ -94,15 +94,15 @@ export default function BusinessList() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900" style={{ color: 'var(--color-primary)' }}>Sponsorships Directory</h1>
-          <p className="text-slate-500 mt-1">A complete list of businesses you are tracking.</p>
+          <h1 className="text-2xl font-bold text-yellow-600 dark:text-yellow-500">Sponsorships Directory</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-1">A complete list of businesses you are tracking.</p>
         </div>
         
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'default' | 'status')}
-            className="w-full sm:w-auto px-4 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors shadow-sm text-sm font-medium text-slate-700"
+            className="w-full sm:w-auto px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300"
           >
             <option value="default">Sort by: Default</option>
             <option value="status">Sort by: Status</option>
@@ -116,43 +116,43 @@ export default function BusinessList() {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full sm:w-80 pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors shadow-sm"
+              className="w-full sm:w-80 pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors shadow-sm"
               placeholder="Search businesses..."
             />
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Business</th>
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Contact Person</th>
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Classification</th>
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Contact Info</th>
-                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+              <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Business</th>
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Contact Person</th>
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Classification</th>
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Contact Info</th>
+                <th className="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {sortedBusinesses.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500 dark:text-slate-400">
                     No businesses found matching your criteria.
                   </td>
                 </tr>
               ) : (
                 sortedBusinesses.map((business) => (
-                  <tr key={business.id} className="hover:bg-slate-50/50 transition-colors">
+                  <tr key={business.id} className="hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="font-semibold text-slate-900">{business.businessName}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{business.businessEmail}</div>
+                      <div className="font-semibold text-slate-900 dark:text-white">{business.businessName}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{business.businessEmail}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-700">{business.contactPerson}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{business.personalEmail || '-'}</div>
+                      <div className="font-medium text-slate-700 dark:text-slate-300">{business.contactPerson}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{business.personalEmail || '-'}</div>
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
@@ -166,7 +166,7 @@ export default function BusinessList() {
                         className={`text-xs font-semibold px-2.5 py-1.5 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer ${getStatusColors(business.status)}`}
                       >
                         {statusOptions.map(status => (
-                          <option key={status} value={status} className="bg-white text-slate-900">{status}</option>
+                          <option key={status} value={status} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">{status}</option>
                         ))}
                       </select>
                     </td>
@@ -176,7 +176,7 @@ export default function BusinessList() {
                         {business.businessPhone}
                       </div>
                       {business.personalPhone && (
-                        <div className="flex items-center text-xs text-slate-500">
+                        <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
                           <Phone className="w-3 h-3 mr-1.5 text-slate-300" />
                           {business.personalPhone} (P)
                         </div>
@@ -196,7 +196,7 @@ export default function BusinessList() {
                         )}
                         <Link
                           to={`/events/${eventId}/edit/${business.id}`}
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors"
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-white transition-colors"
                         >
                           <Edit2 className="w-4 h-4" />
                         </Link>
